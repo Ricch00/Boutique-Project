@@ -1,0 +1,31 @@
+{
+  "name": "boutiquepro-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BoutiquePro retail POS backend",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node src/scripts/migrate.js",
+    "seed:admin": "node src/scripts/seedAdmin.js",
+    "db:backup": "node src/scripts/backupDatabase.js",
+    "db:restore": "node src/scripts/restoreDatabase.js",
+    "test": "node --test",
+    "test:integration": "node scripts/runIntegrationTests.js",
+    "test:load": "node scripts/loadCheck.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": { "nodemon": "^3.1.10" }
+}
