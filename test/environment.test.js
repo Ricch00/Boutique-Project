@@ -17,7 +17,10 @@ test('environment parsing keeps local development defaults', () => {
 
   assert.equal(parsed.HOST, '127.0.0.1');
   assert.equal(parsed.DB_SSL, false);
-  assert.equal(parsed.CORS_ORIGIN, 'http://localhost:3000');
+  assert.equal(
+    parsed.CORS_ORIGIN,
+    'http://127.0.0.1:5173,http://localhost:5173'
+  );
 });
 
 test('production requires TLS, a non-loopback bind address, and HTTPS CORS origins', () => {

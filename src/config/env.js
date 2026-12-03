@@ -20,7 +20,7 @@ const schema = z.object({
     .regex(/^([0-9a-f]{64})?$/i, 'MFA_ENCRYPTION_KEY must be 64 hexadecimal characters')
     .default(''),
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
-  CORS_ORIGIN: z.string().default('http://localhost:3000')
+  CORS_ORIGIN: z.string().default('http://127.0.0.1:5173,http://localhost:5173')
 }).superRefine((config, context) => {
   if (config.NODE_ENV !== 'production') return;
 

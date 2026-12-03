@@ -46,7 +46,7 @@ Configure business information and receipt width in **System Settings**. Thermal
 
 Each signed-in user can choose an Emerald, Ocean, Orchid, or Terracotta workspace theme and a Classic sidebar, Compact rail, Wide sidebar, or Top navigation layout from **Appearance**. These preferences are saved to that user's account and restored on other devices.
 
-The portal does not persist authentication tokens or user profiles in browser `localStorage`. It uses a Secure, HttpOnly session cookie in production; the signed-in profile is loaded from the API, and themes and layouts remain stored in PostgreSQL. Set `CORS_ORIGIN` to the exact portal origin. Production cookie requests require HTTPS and an allowlisted origin.
+The portal does not persist authentication tokens or user profiles in browser `localStorage`. It uses a Secure, HttpOnly session cookie in production; the signed-in profile is loaded from the API, and themes and layouts remain stored in PostgreSQL. Local development allows the Vite origins `http://127.0.0.1:5173` and `http://localhost:5173`; if you change the portal origin, set `CORS_ORIGIN` to match it. In production, set `CORS_ORIGIN` to the exact HTTPS portal origin. Production cookie requests require HTTPS and an allowlisted origin.
 
 All business records are stored in PostgreSQL. For online use, configure the API's `DB_*` environment variables to point to the Supabase database. The application does not automatically copy local database records; the current deployment plan starts with a fresh database.
 
